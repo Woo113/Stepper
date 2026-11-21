@@ -1,0 +1,18 @@
+# STM32CubeIDE 編譯輸出
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+
+# 系統與暫存檔
+.DS_Store
+Thumbs.db
+
+micro_ros_stm32cubemx_utils/
