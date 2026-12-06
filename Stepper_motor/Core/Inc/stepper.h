@@ -1,5 +1,5 @@
-#ifndef INC_STEPPER_A4988_H_
-#define INC_STEPPER_A4988_H_
+#ifndef INC_STEPPER_H_
+#define INC_STEPPER_H_
 
 #include "main.h"
 #include <stdint.h>
@@ -12,7 +12,7 @@
 // 35電機 (200步/圈), 導程 4mm
 // 擴充板 MS1~MS3 全關 = 1 (50步/mm); 全開 = 16 (800步/mm)
 #define MOTOR_FULL_STEPS_PER_REV  200.0f
-#define MICROSTEPPING             1.0f
+#define MICROSTEPPING             4.0f
 #define LEAD_MM                   4.0f
 #define STEPS_PER_MM              ((MOTOR_FULL_STEPS_PER_REV * MICROSTEPPING) / LEAD_MM)
 
@@ -23,6 +23,12 @@
 // 方向
 #define DIR_UP                    GPIO_PIN_SET
 #define DIR_DOWN                  GPIO_PIN_RESET
+
+// === 加減速斜坡參數 (1/2 細分: 100 steps/mm) ===
+#define TIM3_HALF_STEP_CLOCK      466666.67f  // 84MHz / (89+1) / 2
+#define STEPPER_MIN_SPEED_SPS     500.0f      // 起跳/煞停速度
+#define STEPPER_MAX_SPEED_SPS     17000.0f     // 最高巡航速度
+#define STEPPER_ACCEL_SPS2        22000.0f     // 加速度
 
 typedef enum {
     STEPPER_STATE_UNHOMED = 0,
@@ -42,6 +48,9 @@ typedef struct {
     volatile int32_t current_steps;
     volatile int32_t target_steps;
     volatile bool step_pin_high;
+
+    volatile float current_speed;
+    volatile int8_t current_dir;
 } Stepper_t;
 
 extern Stepper_t z_axis_motor;
