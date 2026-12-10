@@ -1,0 +1,3 @@
+[submodule "iT_eu_firmware_27"]
+	path = iT_eu_firmware_27
+	url = git@github.com:NYCU-iTron/iT_eu_firmware_27.git
